@@ -155,6 +155,18 @@ export function ArticleLayout({ article, children }) {
               </li>
             </ol>
           </nav>
+          {!intake.open && article.category === 'Announcement' && (
+            <p className="flex items-start gap-3 rounded-2xl bg-white px-4 py-3 text-[15px] text-ink-700 ring-1 ring-inset ring-forest-200">
+              <CalendarIcon className="mt-0.5 h-5 w-5 flex-none text-forest-700" />
+              <span>
+                <strong className="font-semibold text-forest-900">
+                  Applications are now closed.
+                </strong>{' '}
+                The {intake.year} intake closed on {intake.deadlineLabel}. This
+                announcement is kept for reference.
+              </span>
+            </p>
+          )}
           <div className="flex max-w-[900px] flex-col gap-5">
             <span className="self-start rounded-full bg-gold px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-ink-on">
               {article.category ?? 'Article'}

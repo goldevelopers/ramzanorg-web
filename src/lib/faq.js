@@ -66,7 +66,9 @@ export const faqGroups = [
       {
         question: 'I am still waiting for my admission. Can I apply?',
         answer: [
-          `You need confirmed admission to apply. If your admission comes through before ${intake.deadlineLabel}, you can apply for this year’s intake.`,
+          intake.open
+            ? `You need confirmed admission to apply. If your admission comes through before ${intake.deadlineLabel}, you can apply for this year’s intake.`
+            : `You need confirmed admission to apply. Applications for ${intake.year} are now closed, so keep an eye on our news page for the next intake.`,
         ],
       },
       {

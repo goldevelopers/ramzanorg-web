@@ -81,9 +81,11 @@ export function Header() {
           <Button href={site.applyUrl} variant="secondary" size="md">
             Sign in
           </Button>
-          <Button href={site.applyUrl} variant="subtle" size="md">
-            Apply for {intake.year}
-          </Button>
+          {intake.open && (
+            <Button href={site.applyUrl} variant="subtle" size="md">
+              Apply for {intake.year}
+            </Button>
+          )}
         </div>
 
         <button

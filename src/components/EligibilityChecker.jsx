@@ -105,7 +105,9 @@ function getResult(answers) {
   let tips = []
   if (answers.admission === 'waiting') {
     tips.push(
-      `You’ll need confirmed admission to apply, so make sure it comes through before ${intake.deadlineLabel}.`,
+      intake.open
+        ? `You’ll need confirmed admission to apply, so make sure it comes through before ${intake.deadlineLabel}.`
+        : 'You’ll need confirmed admission to apply in the next intake.',
     )
   }
   if (answers.merit !== 'strong') {
@@ -128,7 +130,9 @@ function getResult(answers) {
 
   return {
     tone: 'yes',
-    title: 'You look eligible. We encourage you to apply!',
+    title: intake.open
+      ? 'You look eligible. We encourage you to apply!'
+      : 'You look eligible for the next intake',
     body: 'Based on your answers, you match what the Ramzan Talent Scholarship looks for.',
     tips,
   }
@@ -316,6 +320,12 @@ function Result({ result, headingRef, onBack, onRestart }) {
             {result.title}
           </h3>
           <p className="text-ink-600">{result.body}</p>
+          {!intake.open && result.tone !== 'no' && (
+            <p className="text-ink-600">
+              Applications for {intake.year} closed on {intake.deadlineLabel}.
+              Keep an eye on our news page for the next intake.
+            </p>
+          )}
         </div>
       </div>
 
