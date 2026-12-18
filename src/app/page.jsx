@@ -10,6 +10,7 @@ import { EligibilityChecker } from '@/components/EligibilityChecker'
 import {
   ArrowRightIcon,
   BuildingIcon,
+  CalendarIcon,
   CapIcon,
   WhatsAppIcon,
   CheckIcon,
@@ -113,14 +114,40 @@ function Hero() {
             college and university, so they can build careers and give back to
             their communities.
           </p>
+          {!intake.open && (
+            <p className="flex items-start gap-3 self-start rounded-2xl bg-white px-4 py-3 text-[15px] text-ink-700 ring-1 ring-inset ring-forest-200">
+              <CalendarIcon className="mt-0.5 h-5 w-5 flex-none text-forest-700" />
+              <span>
+                <strong className="font-semibold text-forest-900">
+                  Applications for {intake.year} closed on{' '}
+                  {intake.deadlineLabel}.
+                </strong>{' '}
+                Keep an eye on our news page for the next intake.
+              </span>
+            </p>
+          )}
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button href={site.applyUrl}>
-              Start your application
-              <ArrowRightIcon className="h-[18px] w-[18px]" />
-            </Button>
-            <Button href="#check-eligibility" variant="secondary">
-              Check if you’re eligible
-            </Button>
+            {intake.open ? (
+              <>
+                <Button href={site.applyUrl}>
+                  Start your application
+                  <ArrowRightIcon className="h-[18px] w-[18px]" />
+                </Button>
+                <Button href="#check-eligibility" variant="secondary">
+                  Check if you’re eligible
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button href="#check-eligibility">
+                  Check if you’re eligible
+                  <ArrowRightIcon className="h-[18px] w-[18px]" />
+                </Button>
+                <Button href="/faq" variant="secondary">
+                  Read the FAQ
+                </Button>
+              </>
+            )}
           </div>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-600">
             {[

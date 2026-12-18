@@ -22,10 +22,31 @@ export default function Apply() {
   if (!intake.open) {
     return (
       <SimpleLayout
-        eyebrow="Apply"
-        title="Applications are currently closed"
-        intro="Keep an eye on our news page for the next intake, or contact us if you have a question."
-      />
+        eyebrow={`${intake.year} intake`}
+        title="Applications are closed"
+        intro={`Applications for the ${intake.year} intake closed on ${intake.deadlineLabel}. Keep an eye on our news page for the next intake.`}
+      >
+        <div className="flex max-w-[640px] flex-col gap-6">
+          <p className="text-lg text-ink-600">
+            Already applied? Sign in to the application portal to see your
+            application. Our team will contact shortlisted students by phone
+            call, email and WhatsApp.
+          </p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button href={site.applyUrl}>
+              Sign in to the portal
+              <ArrowRightIcon className="h-[18px] w-[18px]" />
+            </Button>
+            <Button href="/faq" variant="secondary">
+              Read the FAQ
+            </Button>
+            <Button href={whatsappHref()} variant="secondary">
+              <WhatsAppIcon className="h-[18px] w-[18px]" />
+              Ask on WhatsApp
+            </Button>
+          </div>
+        </div>
+      </SimpleLayout>
     )
   }
 

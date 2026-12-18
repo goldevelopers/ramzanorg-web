@@ -2,6 +2,7 @@ import Link from 'next/link'
 import clsx from 'clsx'
 
 import { formatDate } from '@/lib/formatDate'
+import { intake } from '@/lib/site'
 
 export function ArticleCard({ article, featured = false, className }) {
   return (
@@ -15,15 +16,30 @@ export function ArticleCard({ article, featured = false, className }) {
         className,
       )}
     >
-      <span
-        className={clsx(
-          'self-start rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.04em]',
-          featured
-            ? 'bg-gold text-ink-on'
-            : 'bg-white text-forest-700 ring-1 ring-inset ring-forest-200',
+      <span className="flex flex-wrap gap-2">
+        <span
+          className={clsx(
+            'rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.04em]',
+            featured
+              ? 'bg-gold text-ink-on'
+              : 'bg-white text-forest-700 ring-1 ring-inset ring-forest-200',
+          )}
+        >
+          {article.category ?? 'Article'}
+        </span>
+        {/* Application announcements are out of date once the intake closes */}
+        {!intake.open && article.category === 'Announcement' && (
+          <span
+            className={clsx(
+              'rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.04em]',
+              featured
+                ? 'bg-white/15 text-white'
+                : 'bg-forest-100 text-forest-900',
+            )}
+          >
+            Closed
+          </span>
         )}
-      >
-        {article.category ?? 'Article'}
       </span>
       <span
         className={clsx(

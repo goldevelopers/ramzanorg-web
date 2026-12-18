@@ -10,7 +10,9 @@ export const site = {
 
 export const intake = {
   year: 2026,
-  open: true,
+  // Set to false once the deadline has passed: the banner, popup and Apply
+  // buttons disappear and pages switch to "applications closed" wording.
+  open: false,
   // ISO date of the last day applications are accepted
   deadline: '2026-12-18',
   deadlineLabel: '18 December 2026',
